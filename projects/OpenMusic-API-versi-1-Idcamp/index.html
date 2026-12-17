@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OpenMusic API v1 project overview and endpoint reference." />
+    <title>OpenMusic API v1 - Project Details</title>
+    <script src="../../components/github-link.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      * { font-family: "Inter", sans-serif; }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="bg-purple-700 text-white">
+      <div class="max-w-4xl mx-auto px-6 py-12">
+        <a href="../../index.html#projects" class="inline-block mb-8 text-purple-100 hover:text-white">← Back to projects</a>
+        <p class="font-semibold text-purple-100 mb-2">Backend &amp; Music · Version 1</p>
+        <h1 class="text-4xl font-bold mb-4">OpenMusic API v1</h1>
+        <p class="text-lg text-purple-100 max-w-2xl">A Hapi and PostgreSQL API for managing music albums and songs.</p>
+        <div class="mt-6"><github-link href="https://github.com/Licht21/OpenMusic-API-versi-1-Idcamp" label="GitHub repository"></github-link></div>
+      </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-8">
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Project overview</h2>
+        <p class="text-gray-700 leading-relaxed">The first OpenMusic version provides CRUD operations for albums and songs, album details with associated songs, and title/performer filtering. Joi validates payloads, Nano ID generates prefixed resource IDs, and PostgreSQL stores the data.</p>
+        <div class="flex flex-wrap gap-2 mt-5"><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded text-sm">Node.js</span><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded text-sm">Hapi</span><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded text-sm">PostgreSQL</span><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded text-sm">Joi</span><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded text-sm">Nano ID</span></div>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-5">API endpoints</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div><h3 class="font-semibold mb-3">Albums</h3><div class="divide-y border rounded-lg">
+            <p class="p-3"><b class="text-blue-700">POST</b> <code>/albums</code><span class="block text-gray-600 text-sm mt-1">Create an album.</span></p>
+            <p class="p-3"><b class="text-green-700">GET</b> <code>/albums/{id}</code><span class="block text-gray-600 text-sm mt-1">Get an album and its songs.</span></p>
+            <p class="p-3"><b class="text-amber-700">PUT</b> <code>/albums/{id}</code><span class="block text-gray-600 text-sm mt-1">Update an album.</span></p>
+            <p class="p-3"><b class="text-red-700">DELETE</b> <code>/albums/{id}</code><span class="block text-gray-600 text-sm mt-1">Delete an album.</span></p>
+          </div></div>
+          <div><h3 class="font-semibold mb-3">Songs</h3><div class="divide-y border rounded-lg">
+            <p class="p-3"><b class="text-blue-700">POST</b> <code>/songs</code><span class="block text-gray-600 text-sm mt-1">Create a song.</span></p>
+            <p class="p-3"><b class="text-green-700">GET</b> <code>/songs</code><span class="block text-gray-600 text-sm mt-1">List songs; filter by title and/or performer.</span></p>
+            <p class="p-3"><b class="text-green-700">GET</b> <code>/songs/{id}</code><span class="block text-gray-600 text-sm mt-1">Get a song by ID.</span></p>
+            <p class="p-3"><b class="text-amber-700">PUT</b> <code>/songs/{id}</code><span class="block text-gray-600 text-sm mt-1">Update a song.</span></p>
+            <p class="p-3"><b class="text-red-700">DELETE</b> <code>/songs/{id}</code><span class="block text-gray-600 text-sm mt-1">Delete a song.</span></p>
+          </div></div>
+        </div>
+        <p class="text-gray-700 mt-5">Song searches accept <code>title</code> and <code>performer</code> query parameters individually or together. Song data uses <code>albumId</code> in requests and maps it to <code>album_id</code> in PostgreSQL.</p>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Database and setup</h2>
+        <p class="text-gray-700 mb-3">Migrations create <code>albums</code> and <code>musics</code> tables. Configure PostgreSQL and the application host/port in <code>.env</code>, then run:</p>
+        <pre class="bg-gray-900 text-gray-100 rounded p-4 text-sm"><code>npm install
+npm run migrate up
+npm run start:dev</code></pre>
+      </section>
+      <section class="bg-purple-50 rounded-lg border border-purple-100 p-6 md:p-8">
+        <h2 class="text-xl font-bold mb-2">API specification</h2>
+        <p class="text-gray-700 mb-4">OpenAPI 3.0.3 specification for the complete v1 API.</p>
+        <a href="openapi.json" class="font-semibold text-purple-700 hover:text-purple-900">View OpenAPI specification ↗</a>
+      </section>
+    </main>
+  </body>
+</html>
