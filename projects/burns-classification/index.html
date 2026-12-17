@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Klasifikasi Luka Bakar - Project Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      * {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="bg-red-600 text-white">
+      <div class="max-w-5xl mx-auto px-6 py-12">
+        <a href="../../index.html#projects" class="inline-block mb-8 text-red-100 hover:text-white">← Back to projects</a>
+        <p class="font-semibold text-red-100 mb-2">Machine Learning &amp; Health Tech</p>
+        <h1 class="text-4xl font-bold mb-4">Sistem Klasifikasi Derajat Luka Bakar Berbasis Website</h1>
+        <p class="text-lg text-red-100 max-w-3xl">
+          Aplikasi web yang mengklasifikasikan gambar luka bakar ke derajat 1, 2, atau 3 menggunakan Flutter dan model TensorFlow.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="https://github.com/Licht21/Skripsi-FE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-red-700 transition hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Frontend Repository <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://github.com/Licht21/Skripsi-BE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-red-200 px-5 py-3 font-semibold text-white transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Backend Repository <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-8">
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Project overview</h2>
+        <p class="text-gray-700 leading-relaxed">
+          Sistem ini membantu pengguna memperoleh perkiraan derajat luka bakar dari gambar yang diunggah. Flutter Web menyediakan antarmuka upload responsif, sedangkan FastAPI memproses gambar, melakukan preprocessing, dan menjalankan model TensorFlow untuk menghasilkan kelas prediksi beserta persentase keyakinan. Hasil klasifikasi disertai deskripsi karakteristik dan panduan penanganan awal.
+        </p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg bg-red-50 p-4">
+            <p class="text-sm font-semibold text-red-700">Input</p>
+            <p class="mt-1 text-sm text-gray-600">Gambar JPG/JPEG atau PNG hingga 5 MB</p>
+          </div>
+          <div class="rounded-lg bg-blue-50 p-4">
+            <p class="text-sm font-semibold text-blue-700">Output</p>
+            <p class="mt-1 text-sm text-gray-600">Derajat 1, 2, atau 3 beserta tingkat confidence</p>
+          </div>
+          <div class="rounded-lg bg-emerald-50 p-4">
+            <p class="text-sm font-semibold text-emerald-700">Platform</p>
+            <p class="mt-1 text-sm text-gray-600">Flutter Web dan REST API FastAPI</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-6">Tampilan aplikasi</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <a href="image1.png" target="_blank" rel="noopener noreferrer" class="group block">
+            <img src="image1.png" alt="Tampilan awal sistem klasifikasi luka bakar" class="w-full rounded-lg border border-gray-200 group-hover:shadow-md transition-shadow" />
+            <p class="mt-3 text-sm font-semibold text-gray-700">1. Unggah gambar luka bakar</p>
+          </a>
+          <a href="image2.png" target="_blank" rel="noopener noreferrer" class="group block">
+            <img src="image2.png" alt="Antarmuka sistem saat gambar dipilih" class="w-full rounded-lg border border-gray-200 group-hover:shadow-md transition-shadow" />
+            <p class="mt-3 text-sm font-semibold text-gray-700">2. Pratinjau gambar yang dipilih</p>
+          </a>
+          <a href="image.png" target="_blank" rel="noopener noreferrer" class="group block">
+            <img src="image.png" alt="Hasil klasifikasi derajat luka bakar" class="w-full rounded-lg border border-gray-200 group-hover:shadow-md transition-shadow" />
+            <p class="mt-3 text-sm font-semibold text-gray-700">3. Hasil klasifikasi dan rekomendasi</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-6">Fitur utama</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="border-l-4 border-red-500 pl-4 py-2">
+            <h3 class="font-semibold">Validasi gambar</h3>
+            <p class="text-sm text-gray-600 mt-1">Menerima JPG/JPEG atau PNG dengan batas ukuran maksimal 5 MB.</p>
+          </div>
+          <div class="border-l-4 border-blue-500 pl-4 py-2">
+            <h3 class="font-semibold">Klasifikasi otomatis</h3>
+            <p class="text-sm text-gray-600 mt-1">Mengklasifikasikan luka ke derajat 1, 2, atau 3 menggunakan model TensorFlow.</p>
+          </div>
+          <div class="border-l-4 border-amber-500 pl-4 py-2">
+            <h3 class="font-semibold">Persentase confidence</h3>
+            <p class="text-sm text-gray-600 mt-1">Menampilkan tingkat keyakinan hasil prediksi model.</p>
+          </div>
+          <div class="border-l-4 border-emerald-500 pl-4 py-2">
+            <h3 class="font-semibold">Panduan penanganan awal</h3>
+            <p class="text-sm text-gray-600 mt-1">Memberikan karakteristik luka dan rekomendasi tindakan awal berdasarkan kelas hasil.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-6">Arsitektur sistem</h2>
+        <div class="grid md:grid-cols-4 gap-3 items-stretch">
+          <div class="rounded-lg bg-blue-50 p-4 text-center">
+            <p class="font-bold text-blue-700">Flutter Web</p>
+            <p class="text-sm text-gray-600 mt-2">Unggah dan preview gambar</p>
+          </div>
+          <div class="rounded-lg bg-purple-50 p-4 text-center">
+            <p class="font-bold text-purple-700">FastAPI</p>
+            <p class="text-sm text-gray-600 mt-2">POST multipart ke <code>/predict</code></p>
+          </div>
+          <div class="rounded-lg bg-amber-50 p-4 text-center">
+            <p class="font-bold text-amber-700">Preprocessing</p>
+            <p class="text-sm text-gray-600 mt-2">Konversi RGB dan resize 224 x 224</p>
+          </div>
+          <div class="rounded-lg bg-emerald-50 p-4 text-center">
+            <p class="font-bold text-emerald-700">TensorFlow</p>
+            <p class="text-sm text-gray-600 mt-2">Softmax, argmax, dan confidence</p>
+          </div>
+        </div>
+        <div class="mt-5 rounded-lg bg-gray-900 p-4 overflow-x-auto">
+          <pre class="text-sm text-gray-100"><code>Browser → POST multipart/form-data (field: image)
+  → FastAPI → preprocessing 224 x 224 RGB
+  → Model TensorFlow/Keras → softmax + argmax
+  → { classification: 1 | 2 | 3, confidence: 0-100 }</code></pre>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Teknologi</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-semibold mb-3">Frontend</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">Flutter</span>
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">Dart</span>
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">image_picker</span>
+              <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">http</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3">Backend &amp; Machine Learning</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded text-sm">Python</span>
+              <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded text-sm">FastAPI</span>
+              <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded text-sm">TensorFlow/Keras</span>
+              <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded text-sm">Pillow</span>
+              <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded text-sm">NumPy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border border-amber-300 bg-amber-50 rounded-lg p-6">
+        <h2 class="text-lg font-bold text-amber-900 mb-2">Peringatan medis</h2>
+        <p class="text-sm text-amber-900 leading-relaxed">
+          Sistem ini dibuat sebagai pendukung skripsi dan bukan alat diagnosis medis. Untuk luka bakar serius atau membahayakan, segera hubungi tenaga medis.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

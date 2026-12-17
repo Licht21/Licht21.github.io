@@ -1,0 +1,386 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Authentication API",
+    "version": "1.0.0",
+    "description": "REST API for user registration, login, JWT token refresh, and logout."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local development server. Set PORT to configure the listening port."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Users",
+      "description": "User registration."
+    },
+    {
+      "name": "Authentications",
+      "description": "Login, refresh access tokens, and revoke refresh tokens."
+    }
+  ],
+  "paths": {
+    "/users": {
+      "post": {
+        "tags": ["Users"],
+        "summary": "Register a user",
+        "description": "Creates a user after validating the username and hashes the password before storage. The password is not included in the response.",
+        "operationId": "registerUser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterUserRequest"
+              },
+              "example": {
+                "username": "sample_user",
+                "password": "your-password",
+                "fullname": "Sample User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterUserResponse"
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "addedUser": {
+                      "id": "user-abc123",
+                      "username": "sample_user",
+                      "fullname": "Sample User"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/authentications": {
+      "post": {
+        "tags": ["Authentications"],
+        "summary": "Log in",
+        "description": "Verifies a username and password, returns access and refresh JWTs, and stores the refresh token for subsequent validation and revocation.",
+        "operationId": "login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              },
+              "example": {
+                "username": "sample_user",
+                "password": "your-password"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Login succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationError"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "put": {
+        "tags": ["Authentications"],
+        "summary": "Refresh an access token",
+        "description": "Validates the refresh token's signature and checks that it remains stored in the database, then creates a new access token.",
+        "operationId": "refreshAccessToken",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              },
+              "example": {
+                "refreshToken": "<refresh-token>"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A new access token was created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Authentications"],
+        "summary": "Log out",
+        "description": "Checks that the refresh token is active and deletes it from the database.",
+        "operationId": "logout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              },
+              "example": {
+                "refreshToken": "<refresh-token>"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Refresh token revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ClientError"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RegisterUserRequest": {
+        "type": "object",
+        "required": ["username", "password", "fullname"],
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 50,
+            "pattern": "^[A-Za-z0-9_]+$",
+            "description": "Must contain only letters, numbers, or underscores and be at most 50 characters."
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          },
+          "fullname": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": ["username", "password"],
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "RefreshTokenRequest": {
+        "type": "object",
+        "required": ["refreshToken"],
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "Refresh JWT issued by POST /authentications."
+          }
+        }
+      },
+      "RegisteredUser": {
+        "type": "object",
+        "required": ["id", "username", "fullname"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "user-abc123"
+          },
+          "username": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          }
+        }
+      },
+      "RegisterUserResponse": {
+        "type": "object",
+        "required": ["status", "data"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["success"]
+          },
+          "data": {
+            "type": "object",
+            "required": ["addedUser"],
+            "properties": {
+              "addedUser": {
+                "$ref": "#/components/schemas/RegisteredUser"
+              }
+            }
+          }
+        }
+      },
+      "LoginResponse": {
+        "type": "object",
+        "required": ["status", "data"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["success"]
+          },
+          "data": {
+            "type": "object",
+            "required": ["accessToken", "refreshToken"],
+            "properties": {
+              "accessToken": {
+                "type": "string",
+                "description": "JWT used as an access credential by downstream services."
+              },
+              "refreshToken": {
+                "type": "string",
+                "description": "JWT used with PUT or DELETE /authentications."
+              }
+            }
+          }
+        }
+      },
+      "RefreshTokenResponse": {
+        "type": "object",
+        "required": ["status", "data"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["success"]
+          },
+          "data": {
+            "type": "object",
+            "required": ["accessToken"],
+            "properties": {
+              "accessToken": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "LogoutResponse": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["success"]
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["status", "message"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["fail"]
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ServerErrorResponse": {
+        "type": "object",
+        "required": ["status", "message"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["error"]
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "ClientError": {
+        "description": "Invalid request data, unavailable username, or invalid/unrecognized refresh token.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "AuthenticationError": {
+        "description": "Credentials were not accepted.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Unexpected server error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ServerErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Forum API project overview and endpoint reference." />
+    <title>Forum API - Project Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../components/github-link.js" defer></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      pre {
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="bg-indigo-700 text-white">
+      <div class="max-w-4xl mx-auto px-6 py-12">
+        <a href="../../index.html#projects" class="inline-block mb-8 text-indigo-100 hover:text-white">← Back to projects</a>
+        <p class="font-semibold text-indigo-100 mb-2">Backend &amp; Community</p>
+        <h1 class="text-4xl font-bold mb-4">Forum API</h1>
+        <p class="text-lg text-indigo-100 max-w-2xl">A Node.js, Hapi, and PostgreSQL backend for user accounts, discussion threads, and comments.</p>
+        <div class="mt-6"><github-link href="https://github.com/Licht21/forum-api-dicoding-backend-expert" label="GitHub repository"></github-link></div>
+      </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-8">
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Project overview</h2>
+        <p class="text-gray-700 leading-relaxed">
+          Users can register and authenticate, publish threads, read a thread with its comments, and comment on discussions. JWT-protected routes derive the author from the access token; users can soft-delete only their own comments.
+          Deleted comments remain visible with the content <code>**komentar telah dihapus**</code>.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded text-sm">Node.js</span><span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded text-sm">Hapi</span
+          ><span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded text-sm">PostgreSQL</span><span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded text-sm">JWT</span
+          ><span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded text-sm">bcrypt</span><span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded text-sm">Jest</span>
+        </div>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-5">API endpoints</h2>
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-semibold mb-3">Health check</h3>
+            <div class="divide-y border rounded-lg">
+              <p class="p-3"><b class="text-green-700">GET</b> <code>/</code> <span class="text-gray-600">Check that the API server is responding.</span></p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3">Users and authentication</h3>
+            <div class="divide-y border rounded-lg">
+              <p class="p-3"><b class="text-blue-700">POST</b> <code>/users</code> <span class="text-gray-600">Register a user (username, password, fullname).</span></p>
+              <p class="p-3"><b class="text-green-700">POST</b> <code>/authentications</code> <span class="text-gray-600">Log in and receive access and refresh tokens.</span></p>
+              <p class="p-3"><b class="text-amber-700">PUT</b> <code>/authentications</code> <span class="text-gray-600">Refresh the access token.</span></p>
+              <p class="p-3"><b class="text-red-700">DELETE</b> <code>/authentications</code> <span class="text-gray-600">Revoke a refresh token.</span></p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3">Threads and comments</h3>
+            <div class="divide-y border rounded-lg">
+              <p class="p-3"><b class="text-blue-700">POST</b> <code>/threads</code> <span class="text-gray-600">Create an authenticated thread.</span></p>
+              <p class="p-3"><b class="text-green-700">GET</b> <code>/threads/{threadId}</code> <span class="text-gray-600">Read a thread and its comments.</span></p>
+              <p class="p-3"><b class="text-blue-700">POST</b> <code>/threads/{threadId}/comments</code> <span class="text-gray-600">Add a comment to a thread.</span></p>
+              <p class="p-3"><b class="text-red-700">DELETE</b> <code>/threads/{threadId}/comments/{commentId}</code> <span class="text-gray-600">Soft-delete your own comment.</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6">
+          <h3 class="font-semibold mb-2">Protected route header</h3>
+          <pre class="bg-gray-900 text-gray-100 rounded p-4 text-sm"><code>Authorization: Bearer &lt;accessToken&gt;</code></pre>
+        </div>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Implementation</h2>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+          <li>Hapi routes and handlers connect to registration, authentication, thread, and comment use cases.</li>
+          <li>PostgreSQL repositories store users, refresh tokens, threads, and comments.</li>
+          <li>bcrypt hashes passwords; JWT secures protected routes; migrations and Jest tests cover the data and behavior.</li>
+        </ul>
+        <h3 class="font-semibold mt-6 mb-2">Run locally</h3>
+        <p class="text-gray-700 mb-3">Requires Node.js, npm, and PostgreSQL. Configure the database and JWT secrets in <code>.env</code>.</p>
+        <pre class="bg-gray-900 text-gray-100 rounded p-4 text-sm"><code>npm install
+npm run migrate up
+npm run start:dev</code></pre>
+      </section>
+      <section class="bg-indigo-50 rounded-lg border border-indigo-100 p-6 md:p-8">
+        <h2 class="text-xl font-bold mb-2">API specification</h2>
+        <p class="text-gray-700 mb-4">OpenAPI 3.0 documentation for all routes, request schemas, and responses.</p>
+        <a href="openapi.json" class="font-semibold text-indigo-700 hover:text-indigo-900">View OpenAPI specification ↗</a>
+      </section>
+    </main>
+  </body>
+</html>

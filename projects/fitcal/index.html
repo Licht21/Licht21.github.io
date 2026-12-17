@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitCal Health App - Project Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      * {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="bg-blue-600 text-white">
+      <div class="max-w-4xl mx-auto px-6 py-12">
+        <a href="../../index.html#projects" class="inline-block mb-8 text-blue-100 hover:text-white">← Back to projects</a>
+        <p class="font-semibold text-blue-100 mb-2">Health &amp; Cloud</p>
+        <h1 class="text-4xl font-bold mb-4">FitCal Health App</h1>
+        <p class="text-lg text-blue-100">Bangkit Academy capstone project</p>
+        <a
+          href="https://drive.google.com/file/d/13Q6-2mbeeRRLTVume5RJJNuuvEQgn-WO/view"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block mt-6 bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        >
+          Open FitCal App
+        </a>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-8">
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Project overview</h2>
+        <p class="text-gray-700 leading-relaxed">
+          FitCal is a Bangkit Academy capstone application that helps users build healthier habits through calorie monitoring, sleep analysis, and physical activity tracking. It combines personalized machine-learning recommendations with a mobile experience and Google Cloud infrastructure to deliver practical guidance based on individual health goals.
+        </p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-lg bg-gray-50 p-4">
+            <p class="text-sm font-semibold text-gray-900">Team</p>
+            <p class="mt-1 text-sm text-gray-600">C242-PS153 • Machine Learning, Cloud Computing, and Mobile Development</p>
+          </div>
+          <div class="rounded-lg bg-gray-50 p-4">
+            <p class="text-sm font-semibold text-gray-900">My role</p>
+            <p class="mt-1 text-sm text-gray-600">Cloud Computing • Backend APIs and Google Cloud infrastructure</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">App demo</h2>
+        <video class="w-full rounded-lg bg-black" controls preload="metadata">
+          <source src="fitcal-video-demo.mp4" type="video/mp4" />
+          Your browser does not support the video element.
+        </video>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Cloud architecture</h2>
+        <a
+          href="390292536-aa80c1c2-4400-4802-a315-ece222a522ff.png"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open full-size cloud architecture diagram"
+          class="block"
+        >
+          <img
+            src="390292536-aa80c1c2-4400-4802-a315-ece222a522ff.png"
+            alt="FitCal cloud architecture using Google Cloud Run, Firestore, Pub/Sub, Cloud Storage, and Artifact Registry"
+            class="w-full rounded-lg border border-gray-200 hover:shadow-md transition-shadow"
+          />
+        </a>
+        <p class="text-sm text-gray-500 mt-3">Click the architecture diagram to view it full size.</p>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-6">Implementation</h2>
+        <ol class="space-y-5">
+          <li class="flex gap-4">
+            <span class="flex-none w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center">1</span>
+            <div>
+              <h3 class="font-semibold mb-1">Backend API layer</h3>
+              <p class="text-gray-700">Created APIs to connect the application with its backend capabilities.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex-none w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center">2</span>
+            <div>
+              <h3 class="font-semibold mb-1">Cloud infrastructure</h3>
+              <p class="text-gray-700">Set up cloud infrastructure on Google Cloud as part of the capstone solution.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex-none w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center">3</span>
+            <div>
+              <h3 class="font-semibold mb-1">Machine-learning integration</h3>
+              <p class="text-gray-700">Explored machine-learning integration for the health application.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Technologies and focus areas</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">Google Cloud</span>
+          <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">Backend APIs</span>
+          <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm">Machine Learning</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

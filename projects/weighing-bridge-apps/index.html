@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dakara Weighbridge - Project Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
+      * {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Manrope", "Inter", sans-serif;
+      }
+      .image-card img {
+        transition: transform 300ms ease;
+      }
+      .image-card:hover img {
+        transform: scale(1.015);
+      }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-900">
+    <header class="relative overflow-hidden bg-slate-950 text-white">
+      <div class="absolute inset-0 opacity-30" aria-hidden="true">
+        <div class="absolute left-1/4 top-0 h-80 w-80 rounded-full bg-cyan-500 blur-[120px]"></div>
+        <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-blue-700 blur-[120px]"></div>
+      </div>
+      <div class="relative mx-auto max-w-6xl px-6 py-8 md:py-12">
+        <a href="../../index.html#projects" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-cyan-300">
+          <span aria-hidden="true">←</span> Back to projects
+        </a>
+
+        <div class="mt-10 grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
+          <div>
+            <p class="mb-4 text-sm font-bold uppercase tracking-[0.24em] text-cyan-400">Desktop Application</p>
+            <h1 class="max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">Dakara Weighbridge</h1>
+            <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+              A role-based Windows weighing and transaction system that connects live scale indicators, local data, reporting, printing, and hardware configuration.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span class="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-300">Flutter / Dart</span>
+              <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300">Windows Desktop</span>
+              <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300">SQLite</span>
+              <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300">Serial Port</span>
+            </div>
+          </div>
+
+          <a href="dashboard.png" target="_blank" rel="noopener noreferrer" class="group block overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-cyan-950/40">
+            <img src="dashboard.png" alt="Dakara Weighbridge live weighing dashboard" class="w-full transition duration-300 group-hover:opacity-90" />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="bg-slate-100 pb-16">
+      <div class="mx-auto max-w-6xl px-6 py-12 md:py-16">
+        <section class="grid gap-6 lg:grid-cols-[1.45fr_.55fr]">
+          <div class="rounded-2xl bg-white p-6 shadow-sm md:p-8">
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-700">Project overview</p>
+            <h2 class="mt-2 text-3xl font-extrabold text-slate-950">Digital weighing operations, from indicator to report</h2>
+            <p class="mt-4 leading-7 text-slate-600">
+              Dakara Weighbridge is a Flutter desktop application for operating and managing truck weighing transactions. It combines role-based workspaces, incoming and outgoing transaction flows, master-data management, live serial-port weight capture, PDF slips, Excel exports, licensing, and configurable company branding.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
+            <div class="rounded-2xl border border-cyan-100 bg-cyan-50 p-5">
+              <p class="text-3xl font-extrabold text-cyan-700">5</p>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Role workspaces</p>
+            </div>
+            <div class="rounded-2xl border border-blue-100 bg-blue-50 p-5">
+              <p class="text-3xl font-extrabold text-blue-700">Local</p>
+              <p class="mt-1 text-sm font-semibold text-slate-600">SQLite-first workflow</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-2xl bg-white p-6 shadow-sm md:p-8">
+          <div class="grid gap-8 md:grid-cols-[.65fr_1.35fr] md:items-center">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-700">Role-based system</p>
+              <h2 class="mt-2 text-3xl font-extrabold text-slate-950">Built for each operational role</h2>
+              <p class="mt-4 leading-7 text-slate-600">
+                Operator, supervisor, manager, and technician roles receive purpose-specific access while sharing one local database and consistent transaction workflow.
+              </p>
+            </div>
+            <a href="usecase.png" target="_blank" rel="noopener noreferrer" class="image-card block overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+              <img src="usecase.png" alt="Use case diagram for Dakara Weighbridge roles and features" class="w-full" />
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-10">
+          <div class="mb-6">
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-700">Core workflows</p>
+            <h2 class="mt-2 text-3xl font-extrabold text-slate-950">How the application works</h2>
+          </div>
+          <div class="grid gap-4 md:grid-cols-3">
+            <article class="rounded-2xl border border-slate-200 bg-white p-6">
+              <div class="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-cyan-100 text-sm font-extrabold text-cyan-700">01</div>
+              <h3 class="text-lg font-extrabold">Weigh &amp; transact</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">Capture gross, tare, netto, vehicle, driver, customer, supplier, product, and document details.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-6">
+              <div class="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-extrabold text-blue-700">02</div>
+              <h3 class="text-lg font-extrabold">Review &amp; report</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">Filter transactions, preview slips, print documents, and export reporting data.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-6">
+              <div class="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-extrabold text-emerald-700">03</div>
+              <h3 class="text-lg font-extrabold">Configure hardware</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">Select serial ports and indicator settings, then parse live COM-port weight values.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="mt-10">
+          <div class="mb-6">
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-700">Interface gallery</p>
+            <h2 class="mt-2 text-3xl font-extrabold text-slate-950">Application in action</h2>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <a href="login.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="login.png" alt="Login and account access interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Secure role-based login</p>
+            </a>
+            <a href="dashboard.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="dashboard.png" alt="Live weighing dashboard interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Live scale dashboard</p>
+            </a>
+            <a href="addtransaction.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="addtransaction.png" alt="New weighing transaction form" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Transaction entry</p>
+            </a>
+            <a href="dataclass.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="dataclass.png" alt="Data category and master data interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Master data structure</p>
+            </a>
+            <a href="data.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="data.png" alt="Master data management interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Master data management</p>
+            </a>
+            <a href="datamanagement.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="datamanagement.png" alt="Data records management interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Operational data management</p>
+            </a>
+            <a href="report.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="report.png" alt="Transaction report filtering interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Transaction reports</p>
+            </a>
+            <a href="PDFprintreview.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="PDFprintreview.png" alt="PDF transaction print preview" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">PDF and print preview</p>
+            </a>
+            <a href="terminal.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="terminal.png" alt="Serial terminal and weighing indicator setup" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Serial terminal setup</p>
+            </a>
+            <a href="usermanagement.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="usermanagement.png" alt="User account management interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">User and role management</p>
+            </a>
+            <a href="tokenformanualtransact.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="tokenformanualtransact.png" alt="Manual transaction token interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Manual transaction tokens</p>
+            </a>
+            <a href="activity.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <img src="activity.png" alt="Notification and application activity interface" class="w-full rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">Notifications and activity</p>
+            </a>
+            <a href="usecase.png" target="_blank" rel="noopener noreferrer" class="image-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:col-span-2">
+              <img src="usecase.png" alt="Complete use case diagram" class="mx-auto max-h-[520px] w-full object-contain rounded-xl" />
+              <p class="px-2 pb-1 pt-4 text-sm font-bold text-slate-800">System use case diagram</p>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-10 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl bg-slate-950 p-6 text-white md:p-8">
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-400">Technology stack</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">Flutter</span>
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">Dart</span>
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">SQLite</span>
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">Provider</span>
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">Serial Port</span>
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">PDF</span>
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">Excel</span>
+              <span class="rounded-lg border border-slate-700 px-3 py-2 text-sm">Windows</span>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-cyan-200 bg-cyan-50 p-6 md:p-8">
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-700">Key capabilities</p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-700">
+              <li class="flex gap-3"><span class="font-bold text-cyan-700">•</span> Incoming and outgoing weighing transactions</li>
+              <li class="flex gap-3"><span class="font-bold text-cyan-700">•</span> Local master data and role-based accounts</li>
+              <li class="flex gap-3"><span class="font-bold text-cyan-700">•</span> Live indicator data and COM-port configuration</li>
+              <li class="flex gap-3"><span class="font-bold text-cyan-700">•</span> Slip printing, PDF reports, and Excel exports</li>
+              <li class="flex gap-3"><span class="font-bold text-cyan-700">•</span> Manual tokens, notifications, and license activation</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
