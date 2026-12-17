@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OpenMusic API v2 project overview and endpoint reference." />
+    <title>OpenMusic API v2 - Project Details</title>
+    <script src="../../components/github-link.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      * {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="bg-violet-700 text-white">
+      <div class="max-w-4xl mx-auto px-6 py-12">
+        <a href="../../index.html#projects" class="inline-block mb-8 text-violet-100 hover:text-white">← Back to projects</a>
+        <p class="font-semibold text-violet-100 mb-2">Backend &amp; Music · Version 2</p>
+        <h1 class="text-4xl font-bold mb-4">OpenMusic API v2</h1>
+        <p class="text-lg text-violet-100 max-w-2xl">Builds on album and song management with accounts, authenticated playlists, collaborations, and activity history.</p>
+        <div class="mt-6"><github-link href="https://github.com/Licht21/OpenMusic-API-versi-2-Idcamp" label="GitHub repository"></github-link></div>
+      </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-8">
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">What changed in v2</h2>
+        <p class="text-gray-700 leading-relaxed">
+          Version 2 adds user registration and JWT authentication, private playlists, playlist-song management, user collaboration, and an audit-style record of song additions and removals. Access is limited to the owner and collaborators,
+          with ownership enforced for destructive operations.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="bg-violet-100 text-violet-800 px-3 py-1 rounded text-sm">Hapi</span><span class="bg-violet-100 text-violet-800 px-3 py-1 rounded text-sm">PostgreSQL</span
+          ><span class="bg-violet-100 text-violet-800 px-3 py-1 rounded text-sm">JWT</span><span class="bg-violet-100 text-violet-800 px-3 py-1 rounded text-sm">bcrypt</span
+          ><span class="bg-violet-100 text-violet-800 px-3 py-1 rounded text-sm">Joi</span>
+        </div>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-5">API endpoints</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-semibold mb-3">Albums and songs</h3>
+            <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+              <p><code>POST /albums</code> · <code>GET /albums/{id}</code></p>
+              <p><code>PUT /albums/{id}</code> · <code>DELETE /albums/{id}</code></p>
+              <p><code>GET /songs</code> · <code>POST /songs</code></p>
+              <p><code>GET /songs/{id}</code> · <code>PUT /songs/{id}</code> · <code>DELETE /songs/{id}</code></p>
+              <p class="text-sm">Song search supports title and performer filters.</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3">Users and tokens</h3>
+            <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+              <p><code>POST /users</code> · Register</p>
+              <p><code>POST /authentications</code> · Log in</p>
+              <p><code>PUT /authentications</code> · Refresh access token</p>
+              <p><code>DELETE /authentications</code> · Revoke refresh token</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3">Playlists</h3>
+            <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+              <p><code>POST /playlists</code> · Create</p>
+              <p><code>GET /playlists</code> · List owned and shared playlists</p>
+              <p><code>DELETE /playlists/{id}</code> · Delete owned playlist</p>
+              <p><code>POST /playlists/{id}/songs</code> · Add a song</p>
+              <p><code>GET /playlists/{id}/songs</code> · Read playlist and songs</p>
+              <p><code>DELETE /playlists/{id}/songs</code> · Remove a song</p>
+              <p><code>GET /playlists/{id}/activities</code> · Read activity history</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-3">Collaborations</h3>
+            <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+              <p><code>POST /collaborations</code> · Add a collaborator</p>
+              <p><code>DELETE /collaborations</code> · Remove a collaborator</p>
+              <p class="text-sm">Only the playlist owner may manage collaborators.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 rounded-lg bg-violet-50 p-4 text-violet-900"><strong>Authentication:</strong> Protected playlist routes require <code>Authorization: Bearer &lt;accessToken&gt;</code>.</div>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Data and setup</h2>
+        <p class="text-gray-700 mb-3">PostgreSQL migrations cover albums, songs, users, playlists, playlist songs, collaborations, activity history, and refresh tokens. Configure PostgreSQL and JWT keys in <code>.env</code>, then run:</p>
+        <pre class="bg-gray-900 text-gray-100 rounded p-4 text-sm"><code>npm install
+npm run migrate up
+npm run start:dev</code></pre>
+      </section>
+      <section class="bg-violet-50 rounded-lg border border-violet-100 p-6 md:p-8">
+        <h2 class="text-xl font-bold mb-2">API specification</h2>
+        <p class="text-gray-700 mb-4">OpenAPI 3.0 specification for the v2 endpoints and schemas.</p>
+        <a href="openapi.json" class="font-semibold text-violet-700 hover:text-violet-900">View OpenAPI specification ↗</a>
+      </section>
+    </main>
+  </body>
+</html>
