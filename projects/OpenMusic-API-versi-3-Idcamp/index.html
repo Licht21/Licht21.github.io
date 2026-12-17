@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OpenMusic API v3 project overview and endpoint reference." />
+    <title>OpenMusic API v3 - Project Details</title>
+    <script src="../../components/github-link.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+      * {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="bg-fuchsia-700 text-white">
+      <div class="max-w-4xl mx-auto px-6 py-12">
+        <a href="../../index.html#projects" class="inline-block mb-8 text-fuchsia-100 hover:text-white">← Back to projects</a>
+        <p class="font-semibold text-fuchsia-100 mb-2">Backend &amp; Cloud Services · Version 3</p>
+        <h1 class="text-4xl font-bold mb-4">OpenMusic API v3</h1>
+        <p class="text-lg text-fuchsia-100 max-w-2xl">An authenticated music platform API with album likes, cloud cover uploads, caching, and queued playlist exports.</p>
+        <div class="mt-6"><github-link href="https://github.com/Licht21/OpenMusic-API-versi-3-Idcamp" label="GitHub repository"></github-link></div>
+      </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-8">
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">What changed in v3</h2>
+        <p class="text-gray-700 leading-relaxed">
+          Version 3 extends the v2 music, account, and playlist APIs with album likes, S3-compatible album cover storage, Redis-cached like counts, and asynchronous playlist export requests published to RabbitMQ. Playlist access continues
+          to be limited to owners and collaborators.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="bg-fuchsia-100 text-fuchsia-800 px-3 py-1 rounded text-sm">Hapi</span><span class="bg-fuchsia-100 text-fuchsia-800 px-3 py-1 rounded text-sm">PostgreSQL</span
+          ><span class="bg-fuchsia-100 text-fuchsia-800 px-3 py-1 rounded text-sm">Redis</span><span class="bg-fuchsia-100 text-fuchsia-800 px-3 py-1 rounded text-sm">RabbitMQ</span
+          ><span class="bg-fuchsia-100 text-fuchsia-800 px-3 py-1 rounded text-sm">AWS S3</span><span class="bg-fuchsia-100 text-fuchsia-800 px-3 py-1 rounded text-sm">JWT</span>
+        </div>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-5">API endpoints</h2>
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-semibold mb-3">Albums and new capabilities</h3>
+            <div class="divide-y border rounded-lg">
+              <p class="p-3"><b class="text-blue-700">POST</b> <code>/albums</code> · Create an album</p>
+              <p class="p-3"><b class="text-green-700">GET</b> <code>/albums/{id}</code> · Get an album and songs</p>
+              <p class="p-3"><b class="text-amber-700">PUT</b> <code>/albums/{id}</code> · Update an album</p>
+              <p class="p-3"><b class="text-red-700">DELETE</b> <code>/albums/{id}</code> · Delete an album</p>
+              <p class="p-3"><b class="text-blue-700">POST</b> <code>/albums/{id}/covers</code> · Upload cover image</p>
+              <p class="p-3"><b class="text-blue-700">POST</b> <code>/albums/{id}/likes</code> · Like an album (JWT required)</p>
+              <p class="p-3"><b class="text-red-700">DELETE</b> <code>/albums/{id}/likes</code> · Remove your album like (JWT required)</p>
+              <p class="p-3"><b class="text-green-700">GET</b> <code>/albums/{id}/likes</code> · Get like count</p>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <h3 class="font-semibold mb-3">Songs</h3>
+              <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+                <p><code>POST /songs</code> · Create</p>
+                <p><code>GET /songs</code> · List and filter by title/performer</p>
+                <p><code>GET /songs/{id}</code> · Read</p>
+                <p><code>PUT /songs/{id}</code> · Update</p>
+                <p><code>DELETE /songs/{id}</code> · Delete</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-3">Users and authentication</h3>
+              <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+                <p><code>POST /users</code> · Register</p>
+                <p><code>POST /authentications</code> · Log in</p>
+                <p><code>PUT /authentications</code> · Refresh token</p>
+                <p><code>DELETE /authentications</code> · Revoke token</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-3">Playlists</h3>
+              <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+                <p><code>POST /playlists</code> · Create</p>
+                <p><code>GET /playlists</code> · List owned/shared</p>
+                <p><code>DELETE /playlists/{id}</code> · Delete owned playlist</p>
+                <p><code>POST /playlists/{id}/songs</code> · Add song</p>
+                <p><code>GET /playlists/{id}/songs</code> · Read songs</p>
+                <p><code>DELETE /playlists/{id}/songs</code> · Remove song</p>
+                <p><code>GET /playlists/{id}/activities</code> · Read activity history</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-3">Collaborations and export</h3>
+              <div class="border rounded-lg p-4 text-gray-700 space-y-2">
+                <p><code>POST /collaborations</code> · Add collaborator</p>
+                <p><code>DELETE /collaborations</code> · Remove collaborator</p>
+                <p><code>POST /export/playlists/{playlistId}</code> · Queue playlist export (JWT required)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">Integrations and setup</h2>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+          <li>Album cover uploads use multipart form data in the <code>cover</code> field; accepted images are capped at 512,000 bytes. Stored signed URLs expire after one hour.</li>
+          <li>Playlist exports publish <code>targetEmail</code> requests to the durable RabbitMQ queue <code>export:playlist</code>; a separate consumer processes the jobs.</li>
+          <li>Redis caches album like counts and is invalidated when likes change.</li>
+        </ul>
+        <p class="text-gray-700 mt-4 mb-3">Configure PostgreSQL, JWT, Redis, RabbitMQ, and S3 credentials in <code>.env</code>, then run:</p>
+        <pre class="bg-gray-900 text-gray-100 rounded p-4 text-sm"><code>npm install
+npm run migrate up
+npm run start:dev</code></pre>
+      </section>
+      <section class="bg-fuchsia-50 rounded-lg border border-fuchsia-100 p-6 md:p-8">
+        <h2 class="text-xl font-bold mb-2">API specification</h2>
+        <p class="text-gray-700 mb-4">OpenAPI 3.0 documentation for v3 routes and request/response schemas.</p>
+        <a href="openapi.json" class="font-semibold text-fuchsia-700 hover:text-fuchsia-900">View OpenAPI specification ↗</a>
+      </section>
+    </main>
+  </body>
+</html>
